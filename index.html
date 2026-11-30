@@ -29,6 +29,7 @@
 {"@type":"DrivingSchool","@id":"https://autoescolaanchietamaua.vercel.app/#parque-sao-vicente","name":"Auto Escola Anchieta Mauá (Parque São Vicente)","legalName":"CFC Nova Anchieta Park Ltda","foundingDate":"2021-07-13","url":"https://autoescolaanchietamaua.vercel.app/","address":{"@type":"PostalAddress","streetAddress":"Av. Clarisse de Jesus Lázaro Bedeschi, 241","addressLocality":"Mauá","addressRegion":"SP","addressCountry":"BR"}}
 ]}
 </script>
+<script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("anc-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("sem-intro")}catch(e){}</script>
 <style>
 :root{
  --lar:#F5620A;--lar-t:#B84300;--mar:#003B6E;--mar2:#022A50;--ama:#FFC300;--asf:#1C1F24;--asf2:#262A31;--asf3:#353A43;
@@ -74,7 +75,7 @@ section{position:relative}
 /* topo */
 header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--linha)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0;min-height:48px}
 .marca .simb{width:58px;height:44px;flex:none}
 .marca b{display:block;font:800 31px/.9 var(--f-tt);color:var(--lar);letter-spacing:.01em}
 .marca small{display:block;font:800 11.5px/1.2 var(--f-tx);letter-spacing:.14em;color:var(--mar);text-transform:uppercase;margin-top:3px}
@@ -312,14 +313,16 @@ body.menu-on .mbar{display:none!important}
 .u .dir{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .u .dir b{font:800 clamp(30px,3.6vw,44px)/1 var(--f-tt);min-width:0;overflow-wrap:anywhere}
 .u .dir svg{width:46px;height:46px;flex:none}
-.u .lin{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:17px;color:#E1E8F0}
-.u .lin svg{width:22px;height:22px;margin-top:3px;color:var(--ama)}
-.u .lin a{color:#fff;font-weight:700;display:inline-block;padding:10px 0;margin:-10px 0}
+.u .li-u{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:17px;color:#E1E8F0}
+.u .li-u svg{width:22px;height:22px;margin-top:3px;color:var(--ama)}
+.u .li-u a{color:#fff;font-weight:700;display:inline-block;padding:10px 0;margin:-10px 0}
 .u .st{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--f-tx);padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.12);width:max-content;max-width:100%}
 .u .st i{width:9px;height:9px;border-radius:50%;background:#AEB4BD}
 .u .st.ab i{background:#2BD07A}
 .u .ctas{margin-top:auto;padding-top:6px}
-.u .ctas .bt{min-height:48px;padding:0 16px;font-size:15.5px}
+.u .ctas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.u .ctas .bt{min-height:48px;padding:0 10px;font-size:15.5px;width:100%}
+.u .ctas .bt.wa{grid-column:1/-1}
 .u .bt.lin{color:#fff}
 .mapa-box{margin-top:18px;border-radius:var(--r);overflow:hidden;background:var(--con);height:360px;border:2px solid var(--linha)}
 .mapa-box iframe{width:100%;height:100%;border:0;display:block}
@@ -359,6 +362,89 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
 .mbar{display:none}
 .toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--asf);color:#fff;padding:14px 18px;border-radius:12px;font-size:15.5px;max-width:min(92vw,460px);text-align:center;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ===== abertura ===== */
+#intro{display:none}
+.js #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--asf);color:#fff;transition:transform .7s cubic-bezier(.75,0,.2,1),visibility 0s .7s}
+.sem-intro #intro{display:none!important}
+.js:not(.sem-intro):not(.intro-fim) body{overflow:hidden}
+#intro.sai{transform:translateY(-100%);visibility:hidden}
+#intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,var(--ama) 0 40px,var(--asf) 40px 80px)}
+.in-c{display:grid;justify-items:center;gap:12px;width:min(320px,80vw)}
+.in-s{width:150px;height:115px}
+.in-s svg{width:100%;height:100%;overflow:visible}
+.in-s path{opacity:0;transform:translateY(26px);animation:inSobe .7s cubic-bezier(.2,.9,.3,1.2) forwards}
+.in-s path:nth-child(2){animation-delay:.18s}
+@keyframes inSobe{to{opacity:1;transform:none}}
+.in-n{font:800 54px/1 var(--f-tt);color:var(--lar);letter-spacing:.04em;opacity:0;animation:inFade .5s .45s forwards}
+.in-t{font:800 13px/1 var(--f-tx);letter-spacing:.3em;text-transform:uppercase;color:#C9CED6;opacity:0;animation:inFade .5s .6s forwards}
+@keyframes inFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.in-p{position:relative;width:100%;height:34px;margin-top:14px;border-radius:6px;background:var(--asf2);overflow:hidden}
+.in-p::before{content:"";position:absolute;left:0;right:0;top:16px;height:3px;background:repeating-linear-gradient(90deg,var(--ama) 0 18px,transparent 18px 30px);background-size:30px 3px;animation:andaI .5s linear infinite}
+@keyframes andaI{to{background-position:-30px 0}}
+.in-p i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(245,98,10,.22);animation:inBarra 1.3s .2s cubic-bezier(.4,0,.2,1) forwards}
+.in-p .in-car{position:absolute;top:3px;width:62px;left:-64px;animation:inCarro 1.3s .2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes inBarra{to{width:100%}}
+@keyframes inCarro{to{left:calc(100% - 62px)}}
+
+/* ===== entrada do topo ===== */
+.js:not(.sem-intro) .hero .chip,.js:not(.sem-intro) .hero .lead,.js:not(.sem-intro) .hero .ctas,.js:not(.sem-intro) .hero-tags{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);transition:opacity .55s,transform .65s cubic-bezier(.2,.9,.3,1.15)}
+.js .hero h1 em svg path{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1) .75s}
+.pronto .hero h1 .w{opacity:1;transform:none}
+.pronto .hero h1 .w:nth-child(2){transition-delay:.07s}.pronto .hero h1 .w:nth-child(3){transition-delay:.14s}.pronto .hero h1 .w:nth-child(4){transition-delay:.21s}.pronto .hero h1 .w:nth-child(5){transition-delay:.3s}
+.pronto .hero h1 em svg path{stroke-dashoffset:0}
+.pronto .hero .chip,.pronto .hero .lead,.pronto .hero .ctas,.pronto .hero-tags{opacity:1!important;transform:none!important}
+.pronto .hero .lead{transition-delay:.45s!important}.pronto .hero .ctas{transition-delay:.55s!important}.pronto .hero-tags{transition-delay:.65s!important}
+
+/* ===== progresso de leitura ===== */
+.prog{position:absolute;left:0;right:0;bottom:-4px;height:4px;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--lar) 0 14px,var(--ama) 14px 22px)}
+.prog svg{position:absolute;top:-10px;left:0;width:32px;transform:translateX(-32px);opacity:0;transition:opacity .3s}
+
+/* ===== sequência dos cartões ===== */
+.placas>.rv:nth-child(2),.fatos>.rv:nth-child(2),.duas>.rv:nth-child(2){transition-delay:.08s}
+.placas>.rv:nth-child(3),.fatos>.rv:nth-child(3){transition-delay:.16s}
+.placas>.rv:nth-child(4),.fatos>.rv:nth-child(4){transition-delay:.24s}
+.placas>.rv:nth-child(5){transition-delay:.32s}.placas>.rv:nth-child(6){transition-delay:.4s}
+.placa .sg{transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.placa:hover .sg{transform:rotate(-8deg) scale(1.08)}
+
+/* ===== WhatsApp: pulso, botão flutuante e balão ===== */
+.pulsa{animation:pulsa 2.4s ease-out infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)}70%{box-shadow:0 0 0 14px rgba(31,168,85,0)}100%{box-shadow:0 0 0 0 rgba(31,168,85,0)}}
+.wa-flut{position:fixed;right:22px;bottom:22px;z-index:45;width:62px;height:62px;border-radius:50%;background:#1FA855;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);transform:scale(0);transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.wa-flut.on{transform:scale(1)}
+.wa-flut:hover{transform:scale(1.08)}
+.wa-flut svg{width:32px;height:32px}
+.wa-flut .dot{position:absolute;top:0;right:0;width:22px;height:22px;border-radius:50%;background:#E2401C;border:3px solid #fff;font:800 11px/16px var(--f-tx);text-align:center}
+.fala{position:fixed;right:22px;bottom:98px;z-index:46;width:min(340px,calc(100vw - 32px));background:#fff;color:var(--tx);border-radius:18px 18px 4px 18px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:18px 18px 16px;opacity:0;transform:translateY(16px) scale(.96);transform-origin:bottom right;transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.2);border-top:5px solid var(--lar)}
+.fala.on{opacity:1;transform:none}
+.fala .fx{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:var(--con);cursor:pointer;font:700 22px/1 var(--f-tx);color:var(--tx2)}
+.fala .cab-f{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-right:40px}
+.fala .av{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--linha);display:grid;place-items:center;flex:none}
+.fala .av svg{width:28px;height:22px}
+.fala .cab-f b{display:block;font:800 16px/1.2 var(--f-tx)}
+.fala .cab-f small{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#14783F}
+.fala .cab-f small::before{content:"";width:8px;height:8px;border-radius:50%;background:#2BD07A}
+.fala .msg{background:var(--con);border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:16px;line-height:1.45;min-height:48px}
+.digita{display:inline-flex;gap:5px;padding:6px 0}
+.digita i{width:8px;height:8px;border-radius:50%;background:#8A919B;animation:dig 1s infinite}
+.digita i:nth-child(2){animation-delay:.15s}.digita i:nth-child(3){animation-delay:.3s}
+@keyframes dig{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.fala .ac{display:grid;gap:8px;margin-top:12px}
+.fala .ac .bt{min-height:48px;font-size:16px;width:100%}
+.mini-cta{margin-top:14px;min-height:46px;font-size:15.5px;padding:0 16px}
+.faq-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:18px 20px;border-radius:14px;background:var(--asf);color:#fff}
+.faq-cta p{font-size:17px;min-width:0}.faq-cta b{display:block;font-size:19px}
+body.menu-on .wa-flut,body.menu-on .fala{display:none}
+@media (max-width:640px){
+ .wa-flut{display:none}
+ .fala{right:16px;left:16px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:18px}
+ .faq-cta .bt{width:100%}
+ .mini-cta{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.js .hero h1 .w,.js .hero .chip,.js .hero .lead,.js .hero .ctas,.js .hero-tags{opacity:1!important;transform:none!important}.js .hero h1 em svg path{stroke-dashoffset:0}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
@@ -423,6 +509,8 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
  .mbar .bt{font-size:14.5px}
  .nav-p .cont{display:none}
  .esc button{font-size:16px}
+ .pcd{grid-template-columns:minmax(0,1fr)}
+ .u-in{padding:20px 16px}
  .cupom{padding:22px 18px}
  .cupom li{flex-wrap:wrap;column-gap:10px;row-gap:2px}
 }
@@ -434,6 +522,7 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="in-c"><div class="in-s"><svg viewBox="0 0 950 725" aria-hidden="true"><path style="fill:#F5620A" d="M517 30 L632 222 L570 272 L517 197 L372 438 C377 436 390 430 400 425 C410 420 420 414 430 409 C440 404 450 398 460 392 C470 386 480 380 490 373 C500 366 510 360 520 353 C530 346 540 340 550 333 C560 326 570 318 580 310 C590 302 600 295 610 287 C620 279 630 270 640 261 C650 252 660 244 670 235 C680 226 690 215 700 205 C710 195 720 184 730 173 C740 162 751 150 760 139 C769 128 779 115 783 110 C778 119 765 146 755 164 C745 182 735 199 725 215 C715 231 705 245 695 259 C685 273 675 287 665 299 C655 311 645 322 635 333 C625 344 615 355 605 365 C595 375 585 385 575 394 C565 403 555 412 545 420 C535 428 525 436 515 444 C505 452 495 460 485 467 C475 474 465 481 455 487 C445 493 435 499 425 505 C415 511 405 516 395 522 C385 528 375 533 365 538 C355 543 345 547 335 551 C325 555 315 560 305 564 C295 568 285 573 275 577 C265 581 255 584 245 588 C235 592 225 595 215 598 C205 601 193 605 185 607 C177 609 171 608 168 608 Z"/><path style="fill:#003B6E" d="M690 320 L925 698 L305 700 C311 700 329 702 340 700 C351 698 360 694 370 691 C380 688 390 684 400 681 C410 678 420 675 430 671 C440 667 450 662 460 657 C470 652 480 649 490 644 C500 639 512 633 520 629 C528 625 537 622 540 621 L775 617 L686 472 C682 475 669 484 660 492 C651 500 640 512 630 520 C620 528 610 536 600 543 C590 550 580 556 570 562 C560 568 550 574 540 580 C530 586 520 591 510 596 C500 601 490 607 480 612 C470 617 460 621 450 625 C440 629 430 634 420 638 C410 642 400 646 390 649 C380 652 370 656 360 659 C350 662 340 666 330 669 C320 672 310 673 300 675 C290 677 280 680 270 682 C260 684 250 686 240 688 C230 690 220 692 210 693 C200 694 190 694 180 695 C170 696 160 697 150 698 C140 699 130 699 120 699 C110 699 100 701 90 700 C80 699 72 695 60 695 C48 695 22 698 15 698 C19 698 31 696 40 695 C49 694 60 692 70 690 C80 688 90 685 100 683 C110 681 120 678 130 676 C140 674 150 671 160 668 C170 665 180 663 190 660 C200 657 210 653 220 650 C230 647 240 644 250 640 C260 636 270 632 280 628 C290 624 300 620 310 616 C320 612 330 607 340 603 C350 599 360 595 370 590 C380 585 390 580 400 575 C410 570 420 564 430 558 C440 552 450 546 460 540 C470 534 480 528 490 521 C500 514 510 506 520 499 C530 492 540 485 550 477 C560 469 570 460 580 451 C590 442 600 432 610 422 C620 412 630 402 640 390 C650 378 662 365 670 353 C678 341 687 326 690 320 Z"/></svg></div><div class="in-n">ANCHIETA</div><div class="in-t">Auto Escola · Mauá</div><div class="in-p"><i></i><svg class="in-car" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 36 L10 24 Q12 20 18 19 L34 17 L46 7 Q50 4 56 4 L80 4 Q86 4 90 9 L98 18 L110 21 Q116 23 116 29 L116 36 Z" fill="#D7141E"/><path d="M10 25 L116 25 L116 31 L9 31 Z" fill="#FFC300"/><path d="M50 9 Q52 7 56 7 L66 7 L66 17 L41 17 Z" fill="#20242A"/><path d="M70 7 L80 7 Q84 7 87 11 L92 17 L70 17 Z" fill="#20242A"/><text x="62" y="30.3" text-anchor="middle" font-family="Saira Extra Condensed,sans-serif" font-weight="800" font-size="7" fill="#1C1F24" letter-spacing=".5">AUTO ESCOLA</text><circle cx="30" cy="37" r="9" fill="#111"/><circle cx="30" cy="37" r="4" fill="#9AA0A8"/><circle cx="94" cy="37" r="9" fill="#111"/><circle cx="94" cy="37" r="4" fill="#9AA0A8"/></svg></div></div></div>
 <header>
  <div class="wrap hd">
   <a class="marca" href="#topo" aria-label="Auto Escola Anchieta Mauá, início"><span class="simb"><svg viewBox="0 0 950 725" aria-hidden="true"><path style="fill:#F5620A" d="M517 30 L632 222 L570 272 L517 197 L372 438 C377 436 390 430 400 425 C410 420 420 414 430 409 C440 404 450 398 460 392 C470 386 480 380 490 373 C500 366 510 360 520 353 C530 346 540 340 550 333 C560 326 570 318 580 310 C590 302 600 295 610 287 C620 279 630 270 640 261 C650 252 660 244 670 235 C680 226 690 215 700 205 C710 195 720 184 730 173 C740 162 751 150 760 139 C769 128 779 115 783 110 C778 119 765 146 755 164 C745 182 735 199 725 215 C715 231 705 245 695 259 C685 273 675 287 665 299 C655 311 645 322 635 333 C625 344 615 355 605 365 C595 375 585 385 575 394 C565 403 555 412 545 420 C535 428 525 436 515 444 C505 452 495 460 485 467 C475 474 465 481 455 487 C445 493 435 499 425 505 C415 511 405 516 395 522 C385 528 375 533 365 538 C355 543 345 547 335 551 C325 555 315 560 305 564 C295 568 285 573 275 577 C265 581 255 584 245 588 C235 592 225 595 215 598 C205 601 193 605 185 607 C177 609 171 608 168 608 Z"/><path style="fill:#003B6E" d="M690 320 L925 698 L305 700 C311 700 329 702 340 700 C351 698 360 694 370 691 C380 688 390 684 400 681 C410 678 420 675 430 671 C440 667 450 662 460 657 C470 652 480 649 490 644 C500 639 512 633 520 629 C528 625 537 622 540 621 L775 617 L686 472 C682 475 669 484 660 492 C651 500 640 512 630 520 C620 528 610 536 600 543 C590 550 580 556 570 562 C560 568 550 574 540 580 C530 586 520 591 510 596 C500 601 490 607 480 612 C470 617 460 621 450 625 C440 629 430 634 420 638 C410 642 400 646 390 649 C380 652 370 656 360 659 C350 662 340 666 330 669 C320 672 310 673 300 675 C290 677 280 680 270 682 C260 684 250 686 240 688 C230 690 220 692 210 693 C200 694 190 694 180 695 C170 696 160 697 150 698 C140 699 130 699 120 699 C110 699 100 701 90 700 C80 699 72 695 60 695 C48 695 22 698 15 698 C19 698 31 696 40 695 C49 694 60 692 70 690 C80 688 90 685 100 683 C110 681 120 678 130 676 C140 674 150 671 160 668 C170 665 180 663 190 660 C200 657 210 653 220 650 C230 647 240 644 250 640 C260 636 270 632 280 628 C290 624 300 620 310 616 C320 612 330 607 340 603 C350 599 360 595 370 590 C380 585 390 580 400 575 C410 570 420 564 430 558 C440 552 450 546 460 540 C470 534 480 528 490 521 C500 514 510 506 520 499 C530 492 540 485 550 477 C560 469 570 460 580 451 C590 442 600 432 610 422 C620 412 630 402 640 390 C650 378 662 365 670 353 C678 341 687 326 690 320 Z"/></svg></span><span><b>ANCHIETA</b><small>Auto Escola · Mauá</small></span></a>
@@ -446,6 +535,7 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
   </ul></nav>
   <div class="hd-dir"><a class="bt wa wal" href="#" data-msg="geral"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>WhatsApp</a><button class="menu-bt" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button></div>
  </div>
+ <div class="prog" aria-hidden="true"><i id="progI"></i><svg class="" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 36 L10 24 Q12 20 18 19 L34 17 L46 7 Q50 4 56 4 L80 4 Q86 4 90 9 L98 18 L110 21 Q116 23 116 29 L116 36 Z" fill="#D7141E"/><path d="M10 25 L116 25 L116 31 L9 31 Z" fill="#FFC300"/><path d="M50 9 Q52 7 56 7 L66 7 L66 17 L41 17 Z" fill="#20242A"/><path d="M70 7 L80 7 Q84 7 87 11 L92 17 L70 17 Z" fill="#20242A"/><text x="62" y="30.3" text-anchor="middle" font-family="Saira Extra Condensed,sans-serif" font-weight="800" font-size="7" fill="#1C1F24" letter-spacing=".5">AUTO ESCOLA</text><circle cx="30" cy="37" r="9" fill="#111"/><circle cx="30" cy="37" r="4" fill="#9AA0A8"/><circle cx="94" cy="37" r="9" fill="#111"/><circle cx="94" cy="37" r="4" fill="#9AA0A8"/></svg></div>
 </header>
 <div class="menu" id="menu" aria-label="Menu">
  <ul>
@@ -464,7 +554,7 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
  <div class="wrap hero-g">
   <div>
    <span class="chip" id="chipHora"><span class="dot"></span><span id="chipTx">Jardim São Judas · seg a sex 9h às 18h</span></span>
-   <h1>Do primeiro volante à <em>CNH na mão.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 24 C90 6 200 2 296 14" fill="none" stroke="#F5620A" stroke-width="7" stroke-linecap="round"/></svg></em></h1>
+   <h1><span class="w">Do</span> <span class="w">primeiro</span> <span class="w">volante</span> <span class="w">à</span> <em class="w">CNH na mão.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 24 C90 6 200 2 296 14" fill="none" stroke="#F5620A" stroke-width="7" stroke-linecap="round"/></svg></em></h1>
    <p class="lead">Carro, moto e PCD em Mauá desde 2003, com duas unidades: Jardim São Judas e Parque São Vicente. A regra da CNH mudou, e a gente te ajuda a entender quantas aulas você precisa de verdade.</p>
    <div class="ctas">
     <a class="bt lar" href="#diagnostico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10.5 9.6 12M20.5 10.5 14.4 12M12 14.5V21"/></svg>Quantas aulas eu preciso?</a>
@@ -509,6 +599,7 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
      <li class="tot"><span>Total de taxas, uma categoria</span><b>R$ 285,66</b></li>
     </ul>
     <small class="fonte">Pagas ao Detran-SP e às clínicas, à parte das aulas. Fontes: Detran-SP e Agência SP, consultadas em 30/11/2026. CNH digital é grátis; a física custa R$ 137,79.</small>
+    <a class="bt wa mini-cta wal" href="#" data-msg="valores"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>Pedir o valor das aulas</a>
    </div>
    <div class="porque rv">
     <div><span class="k">Então, por que fazer aula?</span><p style="margin-top:12px">Porque passar é uma coisa, e sair dirigindo sem medo é outra. A aula é onde o nervoso vira costume. E é disso que os nossos alunos falam:</p></div>
@@ -685,16 +776,16 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
    <article class="u rv"><div class="u-in">
     <div class="dir"><b>Jardim São Judas</b><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 23h26M24 11l12 12-12 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <span class="st" id="stJ"><i></i><span>Seg a sex 9h às 18h · sáb 9h às 12h</span></span>
-    <div class="lin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>R. Pedro Eugênio Pereira, 119, Jardim São Judas, Mauá, CEP 09361-020</span></div>
-    <div class="lin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><a href="tel:+551145131174">(11) 4513-1174</a> · <a href="tel:+551123759174">(11) 2375-9174</a></span></div>
-    <div class="ctas"><button class="bt am" type="button" data-mapa="j"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Ver no mapa</button><a class="bt lin" href="https://www.google.com/maps/dir/?api=1&destination=Auto+Escola+Anchieta+Mau%C3%A1,+R.+Pedro+Eug%C3%AAnio+Pereira,+119,+Mau%C3%A1+-+SP" target="_blank" rel="noopener">Rotas</a><a class="bt lin" href="https://waze.com/ul?ll=-23.6905971,-46.4606801&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+    <div class="li-u"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>R. Pedro Eugênio Pereira, 119, Jardim São Judas, Mauá, CEP 09361-020</span></div>
+    <div class="li-u"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><a href="tel:+551145131174">(11) 4513-1174</a> · <a href="tel:+551123759174">(11) 2375-9174</a></span></div>
+    <div class="ctas"><a class="bt wa wal" href="#" data-msg="jsj"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>WhatsApp</a><button class="bt am" type="button" data-mapa="j"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Mapa</button><a class="bt lin" href="https://www.google.com/maps/dir/?api=1&destination=Auto+Escola+Anchieta+Mau%C3%A1,+R.+Pedro+Eug%C3%AAnio+Pereira,+119,+Mau%C3%A1+-+SP" target="_blank" rel="noopener">Rotas</a><a class="bt lin" href="https://waze.com/ul?ll=-23.6905971,-46.4606801&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
    </div></article>
    <article class="u rv"><div class="u-in">
     <div class="dir"><b>Parque São Vicente</b><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 23h26M24 11l12 12-12 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <span class="st"><i></i><span>Horário: confirme pelo telefone</span></span>
-    <div class="lin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Av. Clarisse de Jesus Lázaro Bedeschi, 241, Parque São Vicente, Mauá. Ao lado da La Bella Fornatta.</span></div>
-    <div class="lin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><a href="tel:+551145134499">(11) 4513-4499</a></span></div>
-    <div class="ctas"><button class="bt am" type="button" data-mapa="p"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Ver no mapa</button><a class="bt lin" href="https://www.google.com/maps/dir/?api=1&destination=-23.670025,-46.472045" target="_blank" rel="noopener">Rotas</a><a class="bt lin" href="https://waze.com/ul?ll=-23.670025,-46.472045&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+    <div class="li-u"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Av. Clarisse de Jesus Lázaro Bedeschi, 241, Parque São Vicente, Mauá. Ao lado da La Bella Fornatta.</span></div>
+    <div class="li-u"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><a href="tel:+551145134499">(11) 4513-4499</a></span></div>
+    <div class="ctas"><a class="bt wa wal" href="#" data-msg="psv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>WhatsApp</a><button class="bt am" type="button" data-mapa="p"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Mapa</button><a class="bt lin" href="https://www.google.com/maps/dir/?api=1&destination=-23.670025,-46.472045" target="_blank" rel="noopener">Rotas</a><a class="bt lin" href="https://waze.com/ul?ll=-23.670025,-46.472045&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
    </div></article>
   </div>
   <div class="mapa-box rv"><iframe id="mapa" title="Mapa da unidade Jardim São Judas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Auto+Escola+Anchieta+Mau%C3%A1,+R.+Pedro+Eug%C3%AAnio+Pereira,+119,+Mau%C3%A1+-+SP&z=16&output=embed"></iframe></div>
@@ -713,6 +804,7 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
    <details><summary>Já tenho carro e quero tirar moto. Preciso de prova teórica?</summary><div class="r"><p>Não. Na adição de categoria você faz o exame médico, no mínimo 2 horas de aula de moto e a prova prática.</p></div></details>
    <details><summary>Preciso de exame toxicológico na primeira habilitação?</summary><div class="r"><p>Sim, para as categorias A e B, nos processos abertos no Detran-SP a partir de 17/06/2026. O resultado precisa ser negativo e vale por 90 dias.</p></div></details>
    <details><summary>Existe "CNH Social" gratuita em SP?</summary><div class="r"><p>Desconfie de anúncios que pedem pagamento em troca de vaga em "CNH grátis". Confira sempre nos canais oficiais do Detran-SP e do Poupatempo antes de passar qualquer dado ou fazer Pix.</p></div></details>
+   <div class="faq-cta"><p><b>Não achou a sua dúvida?</b>Pergunte direto para a equipe da Anchieta.</p><a class="bt wa wal" href="#" data-msg="duvida"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>Perguntar no WhatsApp</a></div>
   </div>
  </div>
 </section>
@@ -737,7 +829,14 @@ footer.rod{background:var(--asf);color:#C9CED6;padding:56px 0 30px;font-size:16p
  </div>
 </footer>
 
-<div class="mbar"><a class="bt lar" href="#diagnostico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10.5 9.6 12M20.5 10.5 14.4 12M12 14.5V21"/></svg>Quantas aulas?</a><a class="bt wa wal" href="#" data-msg="geral"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>WhatsApp</a></div>
+<div class="mbar"><a class="bt lar" href="#diagnostico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10.5 9.6 12M20.5 10.5 14.4 12M12 14.5V21"/></svg>Quantas aulas?</a><a class="bt wa wal pulsa" href="#" data-msg="geral"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>WhatsApp</a></div>
+<a class="wa-flut wal" href="#" data-msg="geral" aria-label="Chamar a Anchieta no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span class="dot">1</span></a>
+<div class="fala" id="fala" role="dialog" aria-label="Mensagem da Auto Escola Anchieta" hidden>
+ <button class="fx" type="button" aria-label="Fechar">×</button>
+ <div class="cab-f"><span class="av"><svg viewBox="0 0 950 725" aria-hidden="true"><path style="fill:#F5620A" d="M517 30 L632 222 L570 272 L517 197 L372 438 C377 436 390 430 400 425 C410 420 420 414 430 409 C440 404 450 398 460 392 C470 386 480 380 490 373 C500 366 510 360 520 353 C530 346 540 340 550 333 C560 326 570 318 580 310 C590 302 600 295 610 287 C620 279 630 270 640 261 C650 252 660 244 670 235 C680 226 690 215 700 205 C710 195 720 184 730 173 C740 162 751 150 760 139 C769 128 779 115 783 110 C778 119 765 146 755 164 C745 182 735 199 725 215 C715 231 705 245 695 259 C685 273 675 287 665 299 C655 311 645 322 635 333 C625 344 615 355 605 365 C595 375 585 385 575 394 C565 403 555 412 545 420 C535 428 525 436 515 444 C505 452 495 460 485 467 C475 474 465 481 455 487 C445 493 435 499 425 505 C415 511 405 516 395 522 C385 528 375 533 365 538 C355 543 345 547 335 551 C325 555 315 560 305 564 C295 568 285 573 275 577 C265 581 255 584 245 588 C235 592 225 595 215 598 C205 601 193 605 185 607 C177 609 171 608 168 608 Z"/><path style="fill:#003B6E" d="M690 320 L925 698 L305 700 C311 700 329 702 340 700 C351 698 360 694 370 691 C380 688 390 684 400 681 C410 678 420 675 430 671 C440 667 450 662 460 657 C470 652 480 649 490 644 C500 639 512 633 520 629 C528 625 537 622 540 621 L775 617 L686 472 C682 475 669 484 660 492 C651 500 640 512 630 520 C620 528 610 536 600 543 C590 550 580 556 570 562 C560 568 550 574 540 580 C530 586 520 591 510 596 C500 601 490 607 480 612 C470 617 460 621 450 625 C440 629 430 634 420 638 C410 642 400 646 390 649 C380 652 370 656 360 659 C350 662 340 666 330 669 C320 672 310 673 300 675 C290 677 280 680 270 682 C260 684 250 686 240 688 C230 690 220 692 210 693 C200 694 190 694 180 695 C170 696 160 697 150 698 C140 699 130 699 120 699 C110 699 100 701 90 700 C80 699 72 695 60 695 C48 695 22 698 15 698 C19 698 31 696 40 695 C49 694 60 692 70 690 C80 688 90 685 100 683 C110 681 120 678 130 676 C140 674 150 671 160 668 C170 665 180 663 190 660 C200 657 210 653 220 650 C230 647 240 644 250 640 C260 636 270 632 280 628 C290 624 300 620 310 616 C320 612 330 607 340 603 C350 599 360 595 370 590 C380 585 390 580 400 575 C410 570 420 564 430 558 C440 552 450 546 460 540 C470 534 480 528 490 521 C500 514 510 506 520 499 C530 492 540 485 550 477 C560 469 570 460 580 451 C590 442 600 432 610 422 C620 412 630 402 640 390 C650 378 662 365 670 353 C678 341 687 326 690 320 Z"/></svg></span><span><b>Anchieta Mauá</b><small>responde pelo WhatsApp</small></span></div>
+ <div class="msg" id="falaMsg"></div>
+ <div class="ac" id="falaAc" hidden><a class="bt lar" href="#diagnostico" id="falaDiag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10.5 9.6 12M20.5 10.5 14.4 12M12 14.5V21"/></svg>Descobrir em 1 minuto</a><a class="bt wa wal" href="#" data-msg="geral"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>Chamar no WhatsApp</a></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -747,7 +846,8 @@ var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){retu
 function wa(t){return "https://wa.me/"+WHATSAPP_NUMBER+(t?"?text="+encodeURIComponent(t):"")}
 function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},3200)}
 function track(e,p){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}catch(x){}}
-var MSGS={geral:"Olá, Auto Escola Anchieta! Vim pelo site e quero saber sobre as aulas.",pcd:"Olá, Auto Escola Anchieta! Vim pelo site e queria saber como funciona a CNH para PCD."};
+var MSGS={geral:"Olá, Auto Escola Anchieta! Vim pelo site e quero saber sobre as aulas.",pcd:"Olá, Auto Escola Anchieta! Vim pelo site e queria saber como funciona a CNH para PCD.",valores:"Olá, Auto Escola Anchieta! Vim pelo site e queria saber o valor das aulas e as formas de pagamento.",jsj:"Olá, Anchieta do Jardim São Judas! Vim pelo site e quero saber sobre as aulas.",psv:"Olá, Anchieta do Parque São Vicente! Vim pelo site e quero saber sobre as aulas.",duvida:"Olá, Auto Escola Anchieta! Vim pelo site e tenho uma dúvida sobre a CNH: "};
+var DIAG_FEITO=false;
 function abrir(t,ev){window.open(wa(t),"_blank","noopener");if(!WHATSAPP_NUMBER)toast("Prévia: o WhatsApp abre com a mensagem pronta, mas ainda sem o número da Anchieta.");track("whatsapp",{origem:ev})}
 $$(".wal").forEach(function(a){var m=MSGS[a.dataset.msg]||MSGS.geral;a.href=wa(m);a.target="_blank";a.rel="noopener";a.addEventListener("click",function(e){e.preventDefault();abrir(m,a.dataset.msg||"geral")})});
 
@@ -761,6 +861,49 @@ $$(".wal").forEach(function(a){var m=MSGS[a.dataset.msg]||MSGS.geral;a.href=wa(m
  document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
  window.addEventListener("resize",function(){if(innerWidth>1080)set(false);alt()});
  alt();
+})();
+
+/* abertura */
+(function(){
+ var el=$("#intro"),h=document.documentElement;
+ function pronto(){h.classList.add("pronto")}
+ if(!el||h.classList.contains("sem-intro")){if(el)el.remove();requestAnimationFrame(pronto);return}
+ try{sessionStorage.setItem("anc-intro","1")}catch(e){}
+ var t0=performance.now(),foi=false;
+ function sai(){if(foi)return;foi=true;var falta=Math.max(0,1500-(performance.now()-t0));setTimeout(function(){el.classList.add("sai");h.classList.add("intro-fim");setTimeout(pronto,250);setTimeout(function(){el.remove()},900)},falta)}
+ if(document.readyState==="complete")sai();else window.addEventListener("load",sai);
+ setTimeout(sai,2800);
+})();
+
+/* progresso de leitura */
+(function(){
+ var i=$("#progI"),c=$(".prog svg"),tk=false;
+ function up(){tk=false;var d=document.documentElement,m=d.scrollHeight-innerHeight,p=m>0?Math.min(1,scrollY/m):0;i.style.width=(p*100)+"%";c.style.transform="translateX(calc("+(p*100)+"vw - 32px))";c.style.opacity=p>.004?1:0}
+ window.addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});up();
+})();
+
+/* botão flutuante e balão */
+(function(){
+ var fl=$(".wa-flut"),fa=$("#fala"),visto=false,fech=false;
+ try{fech=!!sessionStorage.getItem("anc-fala")}catch(e){}
+ setTimeout(function(){fl.classList.add("on")},2600);
+ function mostra(motivo){
+  if(visto||fech||DIAG_FEITO||document.body.classList.contains("menu-on"))return;
+  visto=true;fa.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){fa.classList.add("on")})});
+  $("#falaMsg").innerHTML='<span class="digita"><i></i><i></i><i></i></span>';
+  setTimeout(function(){$("#falaMsg").textContent=motivo==="saida"?"Antes de ir: quer saber quantas aulas você precisa? Leva 1 minuto e o plano chega pronto para a gente.":"Oi! Quer saber quantas aulas você precisa para tirar a CNH? Responde em 1 minuto, ou chama a gente direto.";$("#falaAc").hidden=false},1300);
+  track("balao",{motivo:motivo});
+ }
+ function fecha(){fa.classList.remove("on");fech=true;try{sessionStorage.setItem("anc-fala","1")}catch(e){}setTimeout(function(){fa.hidden=true},350)}
+ window.__fechaFala=function(){if(fa.classList.contains("on"))fecha()};
+ $(".fx",fa).addEventListener("click",fecha);
+ $("#falaDiag").addEventListener("click",fecha);
+ fa.addEventListener("click",function(e){if(e.target.closest(".wal"))fecha()});
+ var q=new URLSearchParams(location.search);
+ setTimeout(function(){mostra("tempo")},q.has("fala")?300:22000);
+ window.addEventListener("scroll",function(){var d=document.documentElement;if(scrollY/(d.scrollHeight-innerHeight)>.42)mostra("rolagem")},{passive:true});
+ document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<8)mostra("saida")});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&fa.classList.contains("on"))fecha()});
 })();
 
 /* aberto agora (unidade Jardim São Judas). Teste: ?t=HH:MM&d=0..6 */
@@ -863,11 +1006,12 @@ $$(".wal").forEach(function(a){var m=MSGS[a.dataset.msg]||MSGS.geral;a.href=wa(m
    (ve?"Veículo na prova: "+ve+"\n":"")+
    "Unidade: "+un+" ("+pe+")\n"+
    "Sugestão do site: "+sug+"\n\nPode me passar os valores e os horários?";
-  h+='<div class="ctas"><button class="bt wa" type="button" id="envia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>Mandar meu plano no WhatsApp</button><button class="bt lin" type="button" id="refaz">Refazer</button></div>';
+  h+='<div class="ctas"><button class="bt wa pulsa" type="button" id="envia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>Mandar meu plano no WhatsApp</button><button class="bt lin" type="button" id="refaz">Refazer</button></div>';
   res.innerHTML=h;res.classList.add("on");$("#navP").hidden=true;passos.forEach(function(p){p.classList.remove("on")});
   $("#etapaN").textContent=ativos().length;marcos();anda(1);
   $("#envia").addEventListener("click",function(){abrir(msg,"diagnostico")});
   $("#refaz").addEventListener("click",function(){form.reset();$("#nerv").value=5;nerv();i=0;preencheExp();mostra()});
+  DIAG_FEITO=true;if(window.__fechaFala)window.__fechaFala();
   track("diagnostico_fim",{cat:c,exp:exp,nerv:nv});
   topo();
  }
@@ -898,9 +1042,10 @@ $$(".wal").forEach(function(a){var m=MSGS[a.dataset.msg]||MSGS.geral;a.href=wa(m
  }
  function fim(){
   $("#corpo").hidden=true;$("#ilus").hidden=true;var v=$("#veredito"),ok=pts<=10;
-  v.innerHTML='<div class="quad"></div><p class="k" style="margin-top:18px;justify-content:center">Resultado</p><p class="tt">'+(pts===0?"Prova limpa: zero pontos.":(ok?"Você passaria com "+pts+" ponto"+(pts>1?"s":"")+".":"Com "+pts+" pontos, reprovaria."))+'</p><p class="lead" style="margin:0 auto 22px">'+(ok?(pts>=7?"Passou raspando. Uma ou duas aulas no percurso fazem diferença no dia.":"Bom sinal. Agora é transformar isso em prática no carro."):"Calma: é para isso que existe aula. Os erros de hoje viram o roteiro das suas primeiras aulas.")+'</p><div class="ctas" style="justify-content:center"><a class="bt lar" href="#diagnostico">Montar meu plano de aulas</a><button class="bt lin" type="button" id="dnv">Jogar de novo</button></div>';
+  v.innerHTML='<div class="quad"></div><p class="k" style="margin-top:18px;justify-content:center">Resultado</p><p class="tt">'+(pts===0?"Prova limpa: zero pontos.":(ok?"Você passaria com "+pts+" ponto"+(pts>1?"s":"")+".":"Com "+pts+" pontos, reprovaria."))+'</p><p class="lead" style="margin:0 auto 22px">'+(ok?(pts>=7?"Passou raspando. Uma ou duas aulas no percurso fazem diferença no dia.":"Bom sinal. Agora é transformar isso em prática no carro."):"Calma: é para isso que existe aula. Os erros de hoje viram o roteiro das suas primeiras aulas.")+'</p><div class="ctas" style="justify-content:center"><button class="bt wa pulsa" type="button" id="simWa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>Mandar meu resultado</button><a class="bt lar" href="#diagnostico">Montar meu plano de aulas</a><button class="bt lin" type="button" id="dnv">Jogar de novo</button></div>';
   v.classList.add("on");
   $("#dnv").addEventListener("click",function(){k=0;pts=0;hist=[];pinta();cena()});
+  $("#simWa").addEventListener("click",function(){abrir("Olá, Auto Escola Anchieta! Fiz o teste \"Você passaria?\" no site e somei "+pts+" ponto"+(pts===1?"":"s")+(hist.length?" (errei: "+hist.map(function(x){return x[0]}).join(", ")+")":"")+". Quero treinar para a prova. Pode me passar os valores e os horários?","simulador")});
   track("simulador_fim",{pontos:pts});
  }
  cena();pinta();
